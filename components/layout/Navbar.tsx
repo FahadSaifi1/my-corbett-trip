@@ -55,14 +55,14 @@ export const Navbar = () => {
             <Link href="/safari-zones" className="hover:text-tiger-ochre transition-colors py-2">
               Safari Zones
             </Link>
-            <Link href="/packages" className="hover:text-tiger-ochre transition-colors py-2">
-              Packages
+            <Link href="/jeep-safari" className="hover:text-tiger-ochre transition-colors py-2">
+              Jeep Safari
+            </Link>
+            <Link href="/canter-safari" className="hover:text-tiger-ochre transition-colors py-2">
+              Canter Safari
             </Link>
             <Link href="/dhikala-night-stay" className="hover:text-tiger-ochre transition-colors py-2">
               Dhikala Night Stay
-            </Link>
-            <Link href="/jeep-safari" className="hover:text-tiger-ochre transition-colors py-2">
-              Jeep Safari
             </Link>
             <Link href="/safari-cost" className="hover:text-tiger-ochre transition-colors py-2">
               Cost Breakdown
@@ -124,13 +124,6 @@ export const Navbar = () => {
               className="py-2 border-b border-sal-forest/5"
             >
               Safari Zones (All 8 Zones)
-            </Link>
-            <Link
-              href="/packages"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2 border-b border-sal-forest/5"
-            >
-              Curated Packages
             </Link>
             <Link
               href="/dhikala-night-stay"

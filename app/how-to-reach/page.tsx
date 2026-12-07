@@ -98,7 +98,7 @@ export default function HowToReachPage() {
                 <div className="p-3 bg-white border border-sal-forest/10 text-xs font-mono text-sal-forest space-y-1">
                   <div>Station: Ramnagar (Code: RMR)</div>
                   <div>Corbett Park Link Express (#25014)</div>
-                  <div>Resort transfer: 10–20 mins by cab</div>
+                  <div>Gate / Dhikuli distance: 10–20 mins</div>
                 </div>
               </div>
               <p className="text-xs text-sal-forest/70 mt-4 pt-3 border-t border-sal-forest/10">
@@ -132,7 +132,7 @@ export default function HowToReachPage() {
 
           {/* Form */}
           <div className="max-w-3xl mx-auto">
-            <LeadForm initialInterest="Travel Route & Safari" sourceSlug="how-to-reach-page" />
+            <LeadForm initialInterest="Day Jeep Safari" sourceSlug="how-to-reach-page" />
           </div>
         </section>
       </main>

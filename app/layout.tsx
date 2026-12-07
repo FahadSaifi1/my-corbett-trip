@@ -8,15 +8,15 @@ export const metadata: Metadata = {
     template: "%s | My Corbett Trip",
   },
   description:
-    "Private travel specialist for Jim Corbett National Park. Transparent official safari permits, Dhikala Forest Rest House bookings, and handpicked wildlife stays.",
+    "Private safari specialist for Jim Corbett National Park. Official jeep & canter safari permits, Dhikala Forest Rest House bookings, and registered 4x4 Gypsies.",
   metadataBase: new URL(`https://${businessConfig.domain}`),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "My Corbett Trip | Handcrafted Corbett Safaris & Night Stays",
+    title: "My Corbett Trip | Jim Corbett Jeep & Canter Safari Bookings",
     description:
-      "Expert-guided jeep & canter safaris, Dhikala FRH night stays, and honest fee breakdowns for Corbett Tiger Reserve.",
+      "Official jeep & canter safaris, Dhikala FRH permits, and transparent CTR fee breakdowns for Corbett Tiger Reserve.",
     siteName: "My Corbett Trip",
     locale: "en_IN",
     type: "website",

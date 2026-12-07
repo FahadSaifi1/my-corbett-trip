@@ -2,10 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { businessConfig } from "@/content/config";
-import { packagesData } from "@/content/packages";
 import { reviews } from "@/content/reviews";
 import { teamMembers } from "@/content/team";
-import { partnerStays } from "@/content/stays";
 import { officialFees } from "@/content/fees";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -14,7 +12,6 @@ import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { LeadForm } from "@/components/modules/LeadForm";
 import { ZoneSeasonFilter } from "@/components/modules/ZoneSeasonFilter";
 import { DhikalaExplainer } from "@/components/modules/DhikalaExplainer";
-import { PackageCard } from "@/components/modules/PackageCard";
 import { InteractiveWildlifeTracker } from "@/components/modules/InteractiveWildlifeTracker";
 import { FaqAccordion } from "@/components/modules/FaqAccordion";
 import { SafeSection } from "@/components/ui/SafeSection";
@@ -85,9 +82,74 @@ const HOME_FAQS = [
   },
 ];
 
-export default function HomePage() {
-  const signaturePackages = packagesData.slice(0, 4);
+const SAFARI_EXPERIENCES = [
+  {
+    title: "4x4 Open Jeep Safari",
+    eyebrow: "All Core & Buffer Zones",
+    href: "/jeep-safari",
+    image: "/Assets/jeep safari banner.png",
+    alt: "Open 4x4 Gypsy Jeep Safari in Jim Corbett National Park",
+    badge: "Up to 6 Adults + 2 Kids",
+    description:
+      "Private CTR-registered 4x4 Gypsies through Bijrani, Jhirna, Dhela, Garjiya, Durga Devi, Pakhro, and Sonanadi with a certified Forest Department guide.",
+    bullets: [
+      "Morning (6 AM) & Afternoon (2 PM) 4-hour shifts",
+      "Official CTR permit: ₹3,380 Indian / ₹6,680 Foreign",
+      "Doorstep pickup from your hotel in Ramnagar or Dhikuli",
+    ],
+    cta: "Explore Jeep Safari",
+  },
+  {
+    title: "Dhikala 16-Seater Canter",
+    eyebrow: "Dhikala Grasslands Day Entry",
+    href: "/canter-safari",
+    image: "/Assets/dhikala night stay banner.png",
+    alt: "Dhikala Canter Safari in Corbett Tiger Reserve",
+    badge: "Open 15 Nov – 15 Jun",
+    description:
+      "The only official day-visit mode permitted inside the deep Dhikala Chaur grasslands. Ideal for elephant herds and Ramganga valley tracking.",
+    bullets: [
+      "Boards from Ramnagar Reception & Dhangarhi Gate",
+      "Official fare: ₹1,500 + 18% GST (Indian) per seat",
+      "Strict 4-seat government limit per permit transaction",
+    ],
+    cta: "Explore Canter Safari",
+  },
+  {
+    title: "Dhikala FRH Night Stay Permit",
+    eyebrow: "Official Forest Rest Houses",
+    href: "/dhikala-night-stay",
+    image: "/Assets/dhikala forest lodge experience.png",
+    alt: "Dhikala Forest Rest House Permit and Core Gypsy Drives",
+    badge: "45-Day Rolling Window",
+    description:
+      "Government Forest Rest House room permits (Dhikala, Sarpduli, Gairal, Sultan) with a dedicated registered Gypsy stationed inside the core zone.",
+    bullets: [
+      "Access core tracks before & after day-visitor hours",
+      "Exact 10:00 AM IST window coordination on corbettgov.org",
+      "Full compliance with 2026 CTR ID & gate protocols",
+    ],
+    cta: "Dhikala FRH Guide",
+  },
+  {
+    title: "All 8 CTR & Buffer Zones",
+    eyebrow: "Zone-by-Zone Permit Support",
+    href: "/safari-zones",
+    image: "/Assets/safari zones banner.png",
+    alt: "All 8 Corbett Tiger Reserve Zones and Buffer Divisions",
+    badge: "Year-Round & Monsoon Slots",
+    description:
+      "Compare gate quotas, tiger corridors, and seasonal openings across Bijrani, Jhirna, Dhela, Garjiya, Durga Devi, and outer Sitabani/Phato buffer sectors.",
+    bullets: [
+      "Jhirna & Dhela open 365 days (including monsoon)",
+      "Sitabani & Phato last-minute slots if core is full",
+      "Naturalist advice tailored to your travel month",
+    ],
+    cta: "Compare All Zones",
+  },
+];
 
+export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-riverstone">
       <Navbar />
@@ -121,8 +183,8 @@ export default function HomePage() {
               </h1>
 
               <p className="text-cream/80 text-base sm:text-lg leading-relaxed mb-8 font-normal max-w-2xl">
-                Expert-guided jeep and canter safaris, verified Dhikala Forest Rest House permits,
-                and handpicked lodge retreats in the Ramnagar–Dhikuli wilderness belt.
+                Registered 4x4 open jeep and 16-seater canter safaris, verified Dhikala Forest Rest House
+                permits, and licensed naturalists across all 8 Corbett Tiger Reserve zones.
               </p>
 
               {/* CTAs */}
@@ -131,7 +193,7 @@ export default function HomePage() {
                   href="#lead-planner"
                   className="py-3.5 px-6 bg-tiger-ochre text-white text-xs sm:text-sm uppercase tracking-wider font-semibold text-center hover:bg-[#b5671f] transition-all shadow-md active:scale-[0.99]"
                 >
-                  Plan My Corbett Trip
+                  Book My Corbett Safari
                 </a>
                 <a
                   href={`https://wa.me/${businessConfig.whatsapp}?text=Hello%20My%20Corbett%20Trip%2C%20I%20am%20planning%20a%20safari%20and%20would%20like%20zone%20advice.`}
@@ -198,10 +260,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-mono tracking-wider text-sal-forest/60 block">
-                    Ramnagar–Dhikuli Belt
+                    Permit Accountability
                   </span>
                   <span className="text-xs font-semibold text-sal-forest">
-                    Curated Riverside Lodges
+                    Official CTR Permits in Your Name
                   </span>
                 </div>
               </div>
@@ -211,7 +273,7 @@ export default function HomePage() {
                   href="#lead-planner"
                   className="w-full py-2.5 px-4 bg-sal-forest text-cream text-xs uppercase tracking-wider font-medium text-center hover:bg-sal-forest/90 transition-all block"
                 >
-                  Quick Itinerary Matcher →
+                  Check Safari Availability →
                 </a>
               </div>
             </div>
@@ -249,7 +311,7 @@ export default function HomePage() {
         {/* Illustrated Tiger Pugmark Wander Trail */}
         <PugmarkWanderTrail color="#C8782A" className="my-0" />
 
-        {/* 4. FOUR SIGNATURE PACKAGES (Editorial Layout with rich visual photo cards & interactive tabs) */}
+        {/* 4. CORE CORBETT SAFARI EXPERIENCES (Safari-only offerings) */}
         <section className="relative py-6 sm:py-10 bg-gradient-to-b from-cream via-cream/80 to-cream border-y border-sal-forest/15 overflow-hidden">
           <TopographicContoursIllustration color="#C8782A" className="opacity-20" />
           <TigerWatermarkIllustration
@@ -269,28 +331,92 @@ export default function HomePage() {
                 <div className="flex items-center gap-2 mb-1.5">
                   <BotanicalLeafAccent size={22} color="#C8782A" />
                   <span className="text-xs font-mono uppercase tracking-[0.25em] text-tiger-ochre font-bold">
-                    Signature Expeditions
+                    Safari Operations Only
                   </span>
                 </div>
                 <h2 className="font-serif text-3xl sm:text-5xl font-bold text-sal-forest">
-                  Handcrafted Corbett Itineraries
+                  Corbett Safari & Permit Services
                 </h2>
                 <p className="text-xs sm:text-sm text-sal-forest/80 mt-1 max-w-xl">
-                  Curated wilderness stays with official CTR safari permits included in your name. Explore highlights, inclusions, and day 1 previews directly on each card.
+                  We specialize exclusively in Jim Corbett jungle safaris — official CTR permit booking, registered 4x4 Gypsy hiring, Canter seats, and Dhikala Forest Rest House slots.
                 </p>
               </div>
               <Link
-                href="/packages"
+                href="/safari-zones"
                 className="inline-flex items-center gap-2 py-2.5 px-4 bg-sal-forest hover:bg-tiger-ochre text-cream text-xs font-medium uppercase tracking-wider transition-colors shadow-xs"
               >
-                <span>Browse All 10 Packages</span>
+                <span>Compare All 8 Safari Zones</span>
                 <IconArrowRight size={14} />
               </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {signaturePackages.map((pkg) => (
-                <PackageCard key={pkg.slug} pkg={pkg} />
+              {SAFARI_EXPERIENCES.map((safari) => (
+                <article
+                  key={safari.href}
+                  className="bg-white border border-sal-forest/15 flex flex-col justify-between overflow-hidden group hover:border-sal-forest hover:shadow-md transition-all"
+                >
+                  <div>
+                    <Link href={safari.href} className="relative block aspect-[16/9] overflow-hidden bg-sal-forest">
+                      <Image
+                        src={safari.image}
+                        alt={safari.alt}
+                        fill
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <div className="absolute top-3 left-3">
+                        <Badge variant="ochre">{safari.badge}</Badge>
+                      </div>
+                      <div className="absolute bottom-3 left-4 right-4 text-cream">
+                        <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-tiger-ochre block">
+                          {safari.eyebrow}
+                        </span>
+                        <h3 className="font-serif text-2xl font-bold text-cream mt-0.5">
+                          {safari.title}
+                        </h3>
+                      </div>
+                    </Link>
+
+                    <div className="p-5 sm:p-6 space-y-4">
+                      <p className="text-xs sm:text-sm text-sal-forest/80 leading-relaxed">
+                        {safari.description}
+                      </p>
+
+                      <ul className="space-y-2 text-xs text-sal-forest/85 border-t border-sal-forest/10 pt-4">
+                        {safari.bullets.map((b, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-tiger-ochre font-bold shrink-0">✓</span>
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2 flex items-center gap-3">
+                    <Link
+                      href={safari.href}
+                      className="flex-1 py-2.5 px-4 bg-sal-forest text-cream text-xs uppercase tracking-wider font-medium text-center hover:bg-sal-forest/90 transition-colors inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>{safari.cta}</span>
+                      <IconArrowRight size={14} />
+                    </Link>
+                    <a
+                      href={`https://wa.me/${businessConfig.whatsapp}?text=${encodeURIComponent(
+                        `Hello My Corbett Trip, I would like to check availability for ${safari.title}.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2.5 px-3.5 border border-sal-forest/20 text-sal-forest hover:border-sal-forest text-xs uppercase tracking-wider font-medium inline-flex items-center gap-1.5 transition-colors"
+                      aria-label={`WhatsApp about ${safari.title}`}
+                    >
+                      <IconWhatsApp size={15} className="text-[#25D366]" />
+                      <span className="hidden sm:inline">Enquire</span>
+                    </a>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -408,7 +534,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-tiger-ochre">✓</span>
-                    <span>Doorstep Resort Coordination: Gypsies arrive directly at your hotel lobby.</span>
+                    <span>Doorstep Gypsy Pickup: Registered Gypsies pick you up directly from your hotel in Ramnagar or Dhikuli.</span>
                   </li>
                 </ul>
                 <div className="relative z-10 mt-6 pt-4 border-t border-cream/15">
@@ -433,33 +559,7 @@ export default function HomePage() {
           <DhikalaExplainer />
         </section>
 
-        {/* 7. HANDPICKED STAYS (Honesty rule: SafeSection auto-hides if array empty) */}
-        <SafeSection data={partnerStays}>
-          {(stays) => (
-            <section className="py-6 sm:py-8 bg-cream/50 border-y border-sal-forest/15">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mb-6">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-tiger-ochre block mb-1">
-                    Verified Lodgings
-                  </span>
-                  <h2 className="font-serif text-3xl font-bold text-sal-forest">
-                    Handpicked Stays in Ramnagar & Dhikuli
-                  </h2>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {stays.map((stay) => (
-                    <div key={stay.id} className="bg-white border border-sal-forest/15 p-5">
-                      <h3 className="font-serif text-xl font-bold text-sal-forest">{stay.name}</h3>
-                      <p className="text-xs text-sal-forest/70">{stay.location}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
-        </SafeSection>
-
-        {/* 8. THE TEAM (Honesty rule: SafeSection auto-hides until real bios exist) */}
+        {/* 7. THE TEAM (Honesty rule: SafeSection auto-hides until real bios exist) */}
         <SafeSection data={teamMembers}>
           {(members) => (
             <section className="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -657,16 +757,16 @@ export default function HomePage() {
                 <div className="flex items-center justify-center gap-2 mb-3">
                   <BotanicalLeafAccent size={24} color="#C8782A" direction="left" />
                   <span className="text-xs font-mono uppercase tracking-[0.25em] text-tiger-ochre font-semibold">
-                    Start Your Expedition
+                    Reserve Your Safari Shift
                   </span>
                   <BotanicalLeafAccent size={24} color="#C8782A" direction="right" />
                 </div>
                 <h2 className="font-serif text-3xl sm:text-5xl font-bold text-sal-forest mb-4">
-                  Plan Your Corbett Safari & Stay
+                  Book Your Corbett Jungle Safari
                 </h2>
                 <p className="text-xs sm:text-base text-sal-forest/80 leading-relaxed">
-                  Tell us your preferred dates and group size. Our local naturalists will verify
-                  official CTR gate availability and send a customized itinerary within 15 minutes.
+                  Tell us your preferred safari zone, month, and group size. Our local naturalists will
+                  verify official CTR permit availability and reply within 15 minutes.
                 </p>
               </div>
 

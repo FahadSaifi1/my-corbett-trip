@@ -15,73 +15,85 @@ import {
   IconPugmark,
 } from "@/components/ui/CustomIcons";
 
-// Meta Ad landing pages configuration
+// Meta Ad landing pages configuration (Safari-Only Operations)
 const AD_CAMPAIGNS: Record<
   string,
   {
     title: string;
     subline: string;
-    packageSlug: string;
     highlights: string[];
     defaultInterest: string;
+    defaultZone?: string;
     heroBadge: string;
   }
 > = {
-  "corbett-weekend": {
-    title: "Corbett Weekend Safari: 2 Nights in the Wilderness",
+  "jeep-safari": {
+    title: "Jim Corbett 4x4 Open Jeep Safari Permits",
     subline:
-      "2 exclusive jeep safaris in premier CTR zones, handpicked riverside resort in Dhikuli, and verified official permits issued in your name.",
-    packageSlug: "corbett-weekend-escape",
+      "Private CTR-registered 4x4 Gypsies across Bijrani, Jhirna, Dhela, Garjiya, and Durga Devi with certified naturalists and official permits in your name.",
     highlights: [
-      "2 Day Jeep Safaris in Bijrani, Garjiya, or Jhirna with certified guide.",
-      "Resort stay with all buffet meals (Breakfast & Dinner included).",
-      "Official CTR permits processed directly in your name via corbettgov.org.",
-      "Direct resort lobby pickup & drop in registered 4x4 Gypsies.",
+      "Private 4x4 Gypsy (max 6 adults + 2 children under 12; never shared).",
+      "Official CTR permits issued directly in your name via corbettgov.org.",
+      "Certified Forest Department nature guide assigned for your drive.",
+      "Doorstep Gypsy pickup & drop at your hotel in Ramnagar or Dhikuli.",
     ],
-    defaultInterest: "Safari + Stay Package",
-    heroBadge: "Delhi-NCR Weekend Special",
+    defaultInterest: "Day Jeep Safari",
+    heroBadge: "Official CTR Permits",
+  },
+  "corbett-weekend": {
+    title: "Corbett Weekend Jeep Safaris: Morning & Afternoon Shifts",
+    subline:
+      "Pre-booked 4x4 open Gypsy safari permits for weekend dates across Bijrani, Jhirna, Dhela, Garjiya, or Buffer zones.",
+    highlights: [
+      "Morning (6:00 AM) and Afternoon (1:30 PM) safari shifts coordinated.",
+      "Official CTR permits processed directly in your name via corbettgov.org.",
+      "Registered 4x4 Gypsy and certified tracking naturalist included.",
+      "Doorstep pickup & drop from your hotel in Ramnagar or Dhikuli.",
+    ],
+    defaultInterest: "Day Jeep Safari",
+    heroBadge: "Weekend Slot Priority",
   },
   "dhikala-night-stay": {
-    title: "Dhikala Forest Rest House: Inside Corbett's Deepest Core",
+    title: "Dhikala Forest Rest House Permits: Deep Inside Corbett Core",
     subline:
-      "Sleep inside the historic 1890 British-era lodge on the Dhikala Chaur. Exclusive dawn and dusk core access before day canters arrive.",
-    packageSlug: "dhikala-forest-lodge-experience",
+      "Overnight official Forest Rest House (FRH) permit coordination on the Dhikala Chaur with a dedicated Gypsy inside the core zone.",
     highlights: [
-      "2 nights inside Corbett core at Dhikala or Sarpduli Forest Rest House.",
+      "Official CTR permits inside core at Dhikala, Sarpduli, Gairal, or Sultan FRH.",
       "Dedicated Gypsy and registered driver stationed with you inside the reserve.",
-      "Honest 45-day rolling booking advance window management for Indian citizens.",
+      "Honest 45-day rolling booking window management for Indian citizens.",
       "100% compliant with Supreme Court 2026 phone rules and gate ID protocols.",
     ],
     defaultInterest: "Dhikala FRH Night Stay",
-    heroBadge: "Strictly Limited Quota",
+    defaultZone: "Dhikala Zone",
+    heroBadge: "Strictly Limited FRH Quota",
+  },
+  "canter-safari": {
+    title: "Dhikala 16-Seater Open Canter Safari",
+    subline:
+      "The only official day-visit safari permitted inside Dhikala grasslands. Boards from Ramnagar Reception or Dhangarhi Gate.",
+    highlights: [
+      "5-hour deep core drive across Patli Dun valley & Dhikala Chaur.",
+      "Official CTR seat reservation (₹1,500 + 18% GST for Indian citizens).",
+      "Guided by Forest Department naturalists along the Ramganga river.",
+      "Clear gate reporting & dual-ID pre-verification support.",
+    ],
+    defaultInterest: "Dhikala Canter Safari",
+    defaultZone: "Dhikala Zone",
+    heroBadge: "Dhikala Core Day Entry",
   },
   "family-safari": {
-    title: "Family Wildlife Vacation in Jim Corbett",
+    title: "Private Family Jeep Safaris in Jim Corbett",
     subline:
-      "Gentle safari tracks, family suites, Corbett Museum in Kaladhungi, Corbett Falls, and Garjiya Temple. Paced comfortably for children and grandparents.",
-    packageSlug: "family-safari-holiday",
+      "Safe, comfortable private 4x4 Gypsy safaris paced for children and senior citizens, with Student and Senior Citizen CTR permit concessions applied.",
     highlights: [
-      "2 child-friendly jeep safaris with certified naturalist guide.",
-      "Sightseeing cab for Corbett Museum Kaladhungi and Garjiya Devi Temple.",
-      "Student (12–18 yrs) and Senior Citizen official permit discounts applied.",
-      "Resort with swimming pool, large lawns, and outdoor games.",
+      "Private 4x4 Gypsy reserved exclusively for your family.",
+      "Calm southern zones like Dhela & Jhirna ideal for kids & elders.",
+      "Student (12–18 yrs) and Senior Citizen official permit concessions applied.",
+      "Direct pickup & drop from your hotel gate in Ramnagar or Dhikuli.",
     ],
-    defaultInterest: "Family Holiday",
-    heroBadge: "Child-Friendly Itinerary",
-  },
-  "luxury-stays": {
-    title: "Riverside Luxury Lodges & Private Naturalist Safaris",
-    subline:
-      "Boutique Kosi riverfront cottages, private 4x4 gypsies, gourmet bush dining, and personal naturalist guides for an elevated wilderness immersion.",
-    packageSlug: "riverside-luxury-retreat",
-    highlights: [
-      "Curated 5-star riverfront cottages with private decks overlooking the Kosi.",
-      "3 Private Jeep Safaris with top-tier naturalist tracking guides.",
-      "Chef-curated candlelit bush dinner by the river.",
-      "Complete VIP gate clearance and luggage concierge.",
-    ],
-    defaultInterest: "Safari + Stay Package",
-    heroBadge: "Luxury Wildlife Experience",
+    defaultInterest: "Day Jeep Safari",
+    defaultZone: "Dhela Zone",
+    heroBadge: "Private Family Gypsy",
   },
 };
 
@@ -181,7 +193,7 @@ export default async function AdLandingPage({
             {/* Key Inclusions Bullet Box */}
             <div className="bg-cream border border-sal-forest/15 p-5 sm:p-6 space-y-3">
               <h3 className="font-serif text-lg font-bold text-sal-forest uppercase tracking-wide text-xs">
-                Package Highlights & Deliverables
+                Safari Highlights & Inclusions
               </h3>
               <ul className="space-y-2.5 text-xs sm:text-sm text-sal-forest/85">
                 {campaign.highlights.map((item, idx) => (
@@ -227,11 +239,12 @@ export default async function AdLandingPage({
             </div>
           </div>
 
-          {/* Right Column: 2-Step Lead Form (Form above the fold on mobile) (5 cols) */}
+          {/* Right Column: Lead Form (Form above the fold on mobile) (5 cols) */}
           <div className="lg:col-span-5">
             <div className="sticky top-20">
               <LeadForm
                 initialInterest={campaign.defaultInterest}
+                initialZone={campaign.defaultZone}
                 sourceSlug={`ad-${slug}`}
                 compact={true}
               />
@@ -253,7 +266,7 @@ export default async function AdLandingPage({
         </div>
       </footer>
 
-      <MobileStickyBar packageName={campaign.title} />
+      <MobileStickyBar safariName={campaign.title} />
     </div>
   );
 }

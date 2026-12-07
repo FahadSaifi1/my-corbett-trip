@@ -6,7 +6,7 @@ import { IconShieldCheck } from "@/components/ui/CustomIcons";
 
 export const metadata: Metadata = {
   title: "Cancellation & Refund Policy | My Corbett Trip",
-  description: "Official CTR permit non-refundability rules and private lodge cancellation timelines.",
+  description: "Official CTR permit non-refundability rules and Gypsy vehicle/concierge cancellation timelines.",
   alternates: {
     canonical: "/cancellation-policy",
   },
@@ -45,23 +45,23 @@ export default function CancellationPolicyPage() {
               </p>
             </div>
 
-            {/* Section 2: Private Lodge Stays */}
+            {/* Section 2: Safari Gypsy & Vehicle Coordination */}
             <div>
               <h2 className="font-serif text-xl font-bold text-sal-forest mb-2">
-                2. Private Resort & Hotel Stays
+                2. Registered Gypsy & Concierge Coordination Charges
               </h2>
               <p className="mb-2">
-                Cancellation terms for hotel and private resort accommodations booked through our packages follow specific notice windows:
+                While government CTR entry permits are 100% non-refundable once issued, cancellations on the local Gypsy vehicle hiring and guide scheduling component follow clear notice windows:
               </p>
               <ul className="list-disc list-inside space-y-1.5 pl-2">
                 <li>
-                  <strong>30+ Days Prior to Check-in:</strong> 85% refund on the accommodation portion (15% administrative & banking fee retained).
+                  <strong>7+ Days Prior to Safari Shift:</strong> 80% refund on the Gypsy vehicle & guide booking component (processing & banking fee retained).
                 </li>
                 <li>
-                  <strong>15 to 29 Days Prior to Check-in:</strong> 50% refund on the accommodation portion.
+                  <strong>48 Hours to 6 Days Prior to Safari Shift:</strong> 50% refund on the Gypsy vehicle hiring component.
                 </li>
                 <li>
-                  <strong>Less than 15 Days Prior to Check-in:</strong> No refund applicable as partner lodges lock rooms.
+                  <strong>Less than 48 Hours Before Shift:</strong> No refund applicable as registered Gypsy & certified naturalist slots are locked exclusively for your shift.
                 </li>
               </ul>
             </div>

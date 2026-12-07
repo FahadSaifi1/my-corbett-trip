@@ -252,13 +252,17 @@ export default function DhikalaNightStayPage() {
                 Start Your Dhikala Booking Planning
               </h2>
             </div>
-            <LeadForm initialInterest="Dhikala FRH Night Stay" sourceSlug="dhikala-night-stay-page" />
+            <LeadForm
+              initialInterest="Dhikala FRH Night Stay"
+              initialZone="Dhikala Zone"
+              sourceSlug="dhikala-night-stay-page"
+            />
           </div>
         </section>
       </main>
 
       <Footer />
-      <MobileStickyBar packageName="Dhikala Night Stay" />
+      <MobileStickyBar safariName="Dhikala Night Stay Permit" />
     </div>
   );
 }

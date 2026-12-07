@@ -9,12 +9,13 @@ const leadSchema = z.object({
   travelMonth: z.string().min(1, "Travel month is required"),
   adults: z.number().int().min(1).max(30),
   children: z.number().int().min(0).max(20),
-  interest: z.string().min(1, "Interest is required"),
+  interest: z.string().min(1, "Safari type is required"),
+  preferredZone: z.string().optional(),
+  safariShift: z.string().optional(),
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   mobile: z.string().min(10, "Mobile number must be at least 10 digits"),
-  city: z.string().min(2, "City is required"),
+  city: z.string().min(2, "City or pickup area is required"),
   email: z.string().email().optional().or(z.literal("")),
-  budgetRange: z.string().optional(),
   consent: z.boolean().refine((val) => val === true, "Consent is required under DPDP Act 2023"),
   sourceSlug: z.string().optional(),
   landingUrl: z.string().optional(),
@@ -85,12 +86,13 @@ export async function POST(req: NextRequest) {
         <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
           <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Full Name:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #111;">${leadData.fullName}</td></tr>
           <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Mobile:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #2D4A3E;"><a href="tel:${normalizedMobile}" style="color: #2D4A3E; text-decoration: none;">${normalizedMobile}</a> (<a href="https://wa.me/${normalizedMobile.replace('+', '')}?text=${encodeURIComponent('Hello ' + leadData.fullName + ', thank you for inquiring with My Corbett Trip regarding your ' + leadData.interest + ' safari!')}" style="color: #25D366; font-weight: bold;">WhatsApp Chat</a>)</td></tr>
-          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">City:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.city}</td></tr>
+          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">City / Pickup:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.city}</td></tr>
           <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Email:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.email || "Not provided"}</td></tr>
-          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Safari Interest:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #C8782A;">${leadData.interest}</td></tr>
-          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Travel Month:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.travelMonth}</td></tr>
+          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Safari Type:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #C8782A;">${leadData.interest}</td></tr>
+          ${leadData.preferredZone ? `<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Preferred Zone:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: bold;">${leadData.preferredZone}</td></tr>` : ''}
+          ${leadData.safariShift ? `<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Safari Shift:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.safariShift}</td></tr>` : ''}
+          <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Safari Month:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.travelMonth}</td></tr>
           <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Travellers:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.adults} Adults, ${leadData.children} Children</td></tr>
-          ${leadData.budgetRange ? `<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Budget / Resort:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.budgetRange}</td></tr>` : ''}
           <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Source / Campaign:</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${leadData.sourceSlug || "Direct Website"}</td></tr>
           <tr><td style="padding: 8px 0; color: #666;">Received At:</td><td style="padding: 8px 0;">${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</td></tr>
         </table>
@@ -168,7 +170,7 @@ export async function POST(req: NextRequest) {
     // 4b. Telegram Alert (if configured)
     if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
       try {
-        const text = `🚨 *New Corbett Lead [${leadId}]*\n\n*Name:* ${leadData.fullName}\n*Phone:* ${normalizedMobile}\n*City:* ${leadData.city}\n*Interest:* ${leadData.interest}\n*Travel Window:* ${leadData.travelMonth}\n*Travellers:* ${leadData.adults}A + ${leadData.children}C\n*Source:* ${leadData.sourceSlug || "Direct"}`;
+        const text = `🚨 *New Corbett Safari Lead [${leadId}]*\n\n*Name:* ${leadData.fullName}\n*Phone:* ${normalizedMobile}\n*City/Pickup:* ${leadData.city}\n*Safari:* ${leadData.interest}\n*Zone:* ${leadData.preferredZone || "Any Best Core Zone"}\n*Shift:* ${leadData.safariShift || "Flexible"}\n*Month:* ${leadData.travelMonth}\n*Travellers:* ${leadData.adults}A + ${leadData.children}C\n*Source:* ${leadData.sourceSlug || "Direct"}`;
         await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -226,7 +228,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Construct Direct WhatsApp bridge URL for immediate user connection
-    const prefilledText = `Hello My Corbett Trip, I just requested an itinerary on your website (Lead ID: ${leadId}) for ${leadData.interest} in ${leadData.travelMonth}. My name is ${leadData.fullName}.`;
+    const prefilledText = `Hello My Corbett Trip, I just requested a safari permit check on your website (Lead ID: ${leadId}) for ${leadData.interest}${leadData.preferredZone ? ` (${leadData.preferredZone})` : ""} in ${leadData.travelMonth}. My name is ${leadData.fullName}.`;
     const whatsappRedirectUrl = `https://wa.me/${businessConfig.whatsapp}?text=${encodeURIComponent(
       prefilledText
     )}`;

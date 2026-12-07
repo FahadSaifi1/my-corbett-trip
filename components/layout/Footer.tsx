@@ -59,7 +59,7 @@ export const Footer = () => {
               />
             </div>
             <p className="text-cream/70 text-xs sm:text-sm leading-relaxed mb-4">
-              {businessConfig.tagline}. We connect discerning wildlife enthusiasts with licensed naturalists, official CTR permits, and heritage lodge hospitality.
+              {businessConfig.tagline}. We connect wildlife enthusiasts with licensed naturalists, registered 4x4 Gypsies, and official CTR safari permits.
             </p>
             {businessConfig.utdbRegistrationNo && (
               <p className="text-xs text-cream/70 mb-1">
@@ -139,13 +139,18 @@ export const Footer = () => {
             </h4>
             <ul className="space-y-2 text-xs text-cream/80">
               <li>
-                <Link href="/packages" className="hover:text-cream transition-colors">
-                  Curated Safari Packages
+                <Link href="/jeep-safari" className="hover:text-cream transition-colors">
+                  Jeep Safari Bookings
+                </Link>
+              </li>
+              <li>
+                <Link href="/canter-safari" className="hover:text-cream transition-colors">
+                  Dhikala Canter Safari
                 </Link>
               </li>
               <li>
                 <Link href="/dhikala-night-stay" className="hover:text-cream transition-colors">
-                  Dhikala Night Stay Guide
+                  Dhikala FRH Night Stay Guide
                 </Link>
               </li>
               <li>

@@ -73,14 +73,14 @@ export const journalArticles: JournalArticle[] = [
   },
   {
     slug: "corbett-safari-cost-explained-2026",
-    title: "Corbett Safari Costs Explained: Official CTR Fees vs Private Operator Packages",
+    title: "Corbett Safari Costs Explained: Official CTR Fees vs Concierge Charges",
     publishDate: "November 2026",
     readTime: "6 min read",
     category: "Rules & Logistics",
     excerpt:
-      "A completely transparent breakdown of what you pay the government versus what private travel planners charge for vehicle hiring, guides, and coordination.",
+      "A completely transparent breakdown of what you pay the government versus what safari planners charge for vehicle hiring, guides, and coordination.",
     body: [
-      "Most commercial safari websites hide their pricing math, leaving travellers confused about why a ₹3,380 permit ends up costing more on a comprehensive trip. Here is the exact, honest breakdown verified against the official CTR fee schedule.",
+      "Most commercial safari websites hide their pricing math, leaving travellers confused about why a ₹3,380 permit ends up costing more when booked through an operator. Here is the exact, honest breakdown verified against the official CTR fee schedule.",
       "1. Government Permit Fee: Paid directly to Corbett Tiger Reserve. For a day jeep safari, this is ₹3,380 for Indian nationals (covers up to 6 persons) and ₹6,680 for foreign nationals. Senior citizens receive a ₹250 discount, and students (ages 12–18) receive a ₹375 discount with valid ID.",
       "2. Registered Gypsy Vehicle Hiring: The Forest Department does not provide vehicles; travellers must hire an authorized CTR-registered 4x4 Gypsy. Standard zone vehicle fees are ₹2,700 to ₹3,000 per safari shift (Bijrani is ₹2,700, Sonanadi ₹2,800–₹4,500).",
       "3. Mandatory Registered Nature Guide: Every jeep entering CTR must be accompanied by an official Forest Department certified guide. The mandatory guide charge is ₹1,000 per shift.",

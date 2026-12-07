@@ -184,13 +184,17 @@ export default function CanterSafariPage() {
                 Check Canter Seat Availability
               </h2>
             </div>
-            <LeadForm initialInterest="Safari Only" sourceSlug="canter-safari-page" />
+            <LeadForm
+              initialInterest="Dhikala Canter Safari"
+              initialZone="Dhikala Zone"
+              sourceSlug="canter-safari-page"
+            />
           </div>
         </section>
       </main>
 
       <Footer />
-      <MobileStickyBar packageName="Dhikala Canter" />
+      <MobileStickyBar safariName="Dhikala Canter Safari" />
     </div>
   );
 }

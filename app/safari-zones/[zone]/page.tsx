@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { safariZones } from "@/content/zones";
-import { packagesData } from "@/content/packages";
 import { businessConfig } from "@/content/config";
 import { officialFees } from "@/content/fees";
 
@@ -59,11 +58,6 @@ export default async function ZoneDetailPage({
   if (!zone) {
     notFound();
   }
-
-  // Filter packages relevant to this zone
-  const relevantPackages = packagesData.filter((pkg) =>
-    pkg.zonesUsed.some((zu) => zone.name.toLowerCase().includes(zu.toLowerCase()))
-  );
 
   // Structured Data JSON-LD
   const jsonLd = {
@@ -303,38 +297,16 @@ export default async function ZoneDetailPage({
                   />
                 </div>
               )}
-
-              {/* Relevant Packages */}
-              {relevantPackages.length > 0 && (
-                <div>
-                  <h3 className="font-serif text-xl font-bold text-sal-forest mb-4">
-                    Packages Featuring {zone.name}
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {relevantPackages.slice(0, 2).map((pkg) => (
-                      <Link
-                        key={pkg.slug}
-                        href={`/packages/${pkg.slug}`}
-                        className="p-4 bg-cream border border-sal-forest/15 hover:border-sal-forest transition-colors block group"
-                      >
-                        <h4 className="font-serif text-lg font-bold text-sal-forest group-hover:text-tiger-ochre transition-colors mb-1">
-                          {pkg.title}
-                        </h4>
-                        <p className="text-xs text-sal-forest/70 line-clamp-2">
-                          {pkg.shortSummary}
-                        </p>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Right Sticky Sidebar (4 cols) */}
             <div className="lg:col-span-4">
               <div className="sticky top-28 space-y-4">
                 <LeadForm
-                  initialInterest={`${zone.name} Safari`}
+                  initialInterest={zone.slug === "dhikala" ? "Dhikala Canter Safari" : "Day Jeep Safari"}
+                  initialZone={
+                    zone.slug === "beyond-the-reserve" ? "Sitabani / Phato Buffer" : zone.name
+                  }
                   sourceSlug={`zone-${zone.slug}`}
                   compact={true}
                 />

@@ -5,14 +5,14 @@ import { businessConfig } from "@/content/config";
 import { IconWhatsApp, IconPhone } from "@/components/ui/CustomIcons";
 
 interface MobileStickyBarProps {
-  packageName?: string;
+  safariName?: string;
   zoneName?: string;
 }
 
-export const MobileStickyBar = ({ packageName, zoneName }: MobileStickyBarProps) => {
-  const prefilledTopic = packageName || zoneName || "Jim Corbett Safari";
+export const MobileStickyBar = ({ safariName, zoneName }: MobileStickyBarProps) => {
+  const prefilledTopic = safariName || zoneName || "Jim Corbett Safari";
   const whatsappUrl = `https://wa.me/${businessConfig.whatsapp}?text=${encodeURIComponent(
-    `Hello My Corbett Trip, I am interested in ${prefilledTopic}. Please share availability and details.`
+    `Hello My Corbett Trip, I am interested in ${prefilledTopic}. Please share permit availability and details.`
   )}`;
 
   return (
@@ -48,10 +48,9 @@ export const MobileStickyBar = ({ packageName, zoneName }: MobileStickyBarProps)
           href="#lead-planner"
           className="flex flex-col items-center justify-center py-2 px-1 bg-sal-forest text-cream font-medium text-xs tracking-wider uppercase rounded min-h-[44px] active:scale-95 transition-transform text-center"
         >
-          <span className="text-[11px] leading-tight">Get Quote</span>
+          <span className="text-[11px] leading-tight">Book Safari</span>
         </a>
       </div>
     </aside>
   );
 };
-

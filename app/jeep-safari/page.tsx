@@ -183,13 +183,13 @@ export default function JeepSafariPage() {
                 Reserve Your Jeep Safari Shift
               </h2>
             </div>
-            <LeadForm initialInterest="Safari Only" sourceSlug="jeep-safari-page" />
+            <LeadForm initialInterest="Day Jeep Safari" sourceSlug="jeep-safari-page" />
           </div>
         </section>
       </main>
 
       <Footer />
-      <MobileStickyBar packageName="Jeep Safari" />
+      <MobileStickyBar safariName="Corbett Jeep Safari" />
     </div>
   );
 }

@@ -24,7 +24,7 @@ const SEASONS = [
     temp: "5°C – 22°C",
     highlights:
       "All zones open (Dhikala and Durga Devi open Nov 15). 600+ bird species active. Asian elephant herds graze on the grasslands. Crisp morning mist creates ethereal photography conditions. Warm thermal layers required.",
-    recommendedFor: "Birdwatchers, landscape photographers, families, and luxury lodge retreats.",
+    recommendedFor: "Birdwatchers, landscape photographers, families, and Dhikala Core safaris.",
     badge: "Most Pleasant Weather",
   },
   {
@@ -139,7 +139,7 @@ export default function BestTimeToVisitPage() {
 
           {/* Lead Form */}
           <div className="max-w-3xl mx-auto">
-            <LeadForm initialInterest="Safari + Stay Package" sourceSlug="best-time-to-visit" />
+            <LeadForm initialInterest="Day Jeep Safari" sourceSlug="best-time-to-visit" />
           </div>
         </section>
       </main>

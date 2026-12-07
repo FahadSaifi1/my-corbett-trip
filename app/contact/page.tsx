@@ -27,8 +27,8 @@ export default function ContactPage() {
         <section className="relative bg-sal-forest text-cream py-14 sm:py-20 border-b border-sal-forest/20 overflow-hidden">
           <div className="absolute inset-0 -z-0">
             <Image
-              src="/Assets/packages banner.png"
-              alt="Contact My Corbett Trip Ramnagar Concierge"
+              src="/Assets/safari zones banner.png"
+              alt="Contact My Corbett Trip Ramnagar Safari Desk"
               fill
               priority
               className="object-cover object-center brightness-105 contrast-[1.03]"
@@ -49,7 +49,7 @@ export default function ContactPage() {
               </h1>
               <p className="text-cream/80 text-sm sm:text-base leading-relaxed">
                 Have questions regarding zone availability, Dhikala 45-day rolling permits, or
-                resort stays? Reach our local desk directly via phone, WhatsApp, or the form below.
+                Jeep &amp; Canter shifts? Reach our local safari desk directly via phone, WhatsApp, or the form below.
               </p>
             </div>
           </div>

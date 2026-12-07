@@ -9,15 +9,37 @@ import {
   BotanicalLeafAccent,
 } from "@/components/illustrations/WildlifeIllustrations";
 
+export const SAFARI_TYPES = [
+  { value: "Day Jeep Safari", label: "Day Jeep Safari (4x4 Open Gypsy)" },
+  { value: "Dhikala Canter Safari", label: "Dhikala 16-Seater Canter Safari" },
+  { value: "Dhikala FRH Night Stay", label: "Dhikala Forest Rest House Permit" },
+  { value: "Photography Jeep Safari", label: "Wildlife Photography Jeep Safari" },
+  { value: "Buffer Zone Jeep Safari", label: "Buffer Zone Safari (Sitabani / Phato)" },
+];
+
+export const SAFARI_ZONES_OPTIONS = [
+  { value: "Best Available Core Zone", label: "Any Best Core Zone (Naturalist Advice)" },
+  { value: "Bijrani Zone", label: "Bijrani Zone (Amdanda Gate)" },
+  { value: "Dhikala Zone", label: "Dhikala Zone (Dhangarhi Gate)" },
+  { value: "Jhirna Zone", label: "Jhirna Zone (Year-Round)" },
+  { value: "Dhela Zone", label: "Dhela Zone (Year-Round)" },
+  { value: "Garjiya Zone", label: "Garjiya Zone (Ringora Gate)" },
+  { value: "Durga Devi Zone", label: "Durga Devi Zone (Hilly & Birding)" },
+  { value: "Pakhro / Sonanadi Zone", label: "Pakhro / Sonanadi (Kotdwar)" },
+  { value: "Sitabani / Phato Buffer", label: "Sitabani / Phato (Buffer Division)" },
+];
+
 interface LeadFormProps {
   initialInterest?: string;
+  initialZone?: string;
   sourceSlug?: string;
   className?: string;
   compact?: boolean;
 }
 
 export const LeadForm = ({
-  initialInterest = "Safari + Stay Package",
+  initialInterest = "Day Jeep Safari",
+  initialZone = "Best Available Core Zone",
   sourceSlug = "organic-web",
   className = "",
   compact = false,
@@ -26,11 +48,13 @@ export const LeadForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Expedition Details
+  // Safari Permit Details
   const [travelMonth, setTravelMonth] = useState("Next Month");
+  const [interest, setInterest] = useState(initialInterest);
+  const [preferredZone, setPreferredZone] = useState(initialZone);
+  const [safariShift, setSafariShift] = useState("Flexible (Morning / Afternoon)");
   const [adults, setAdults] = useState("2");
   const [childrenCount, setChildrenCount] = useState("0");
-  const [interest, setInterest] = useState(initialInterest);
 
   // Contact Details
   const [fullName, setFullName] = useState("");
@@ -45,6 +69,9 @@ export const LeadForm = ({
   // Inline Validation Errors
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
+  const hasCustomInterest = !SAFARI_TYPES.some((item) => item.value === interest);
+  const hasCustomZone = !SAFARI_ZONES_OPTIONS.some((item) => item.value === preferredZone);
+
   const validateForm = () => {
     const errs: { [key: string]: string } = {};
 
@@ -53,7 +80,7 @@ export const LeadForm = ({
     }
 
     if (!interest) {
-      errs.interest = "Please select your primary interest";
+      errs.interest = "Please select your safari type";
     }
 
     if (!fullName.trim() || fullName.trim().length < 2) {
@@ -67,7 +94,7 @@ export const LeadForm = ({
     }
 
     if (!city.trim()) {
-      errs.city = "Please enter your departure city (e.g. Delhi, Gurgaon)";
+      errs.city = "Please enter your city or Corbett pickup hotel/area";
     }
 
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -75,7 +102,7 @@ export const LeadForm = ({
     }
 
     if (!consent) {
-      errs.consent = "Please check the consent box to receive itinerary updates";
+      errs.consent = "Please check the consent box to receive safari permit updates";
     }
 
     setErrors(errs);
@@ -101,6 +128,8 @@ export const LeadForm = ({
         adults: parseInt(adults, 10),
         children: parseInt(childrenCount, 10),
         interest,
+        preferredZone,
+        safariShift,
         fullName: fullName.trim(),
         mobile: mobile.trim(),
         city: city.trim(),
@@ -151,11 +180,11 @@ export const LeadForm = ({
         <div className="flex items-center gap-1.5">
           <BotanicalLeafAccent size={compact ? 13 : 16} color="#C8782A" />
           <span className={`${compact ? "text-[10px]" : "text-[11px]"} font-mono uppercase tracking-[0.2em] text-tiger-ochre block font-semibold`}>
-            Official Permit & Stay Concierge
+            Official CTR Safari Permit Concierge
           </span>
         </div>
         <h3 className={`font-serif ${compact ? "text-base sm:text-lg" : "text-xl sm:text-2xl"} font-bold tracking-tight text-sal-forest mt-0.5`}>
-          {compact ? `Plan ${initialInterest}` : "Plan Your Corbett Safari & Stay"}
+          {compact ? `Check ${initialZone !== "Best Available Core Zone" ? initialZone : initialInterest} Slots` : "Book Your Corbett Jungle Safari"}
         </h3>
       </div>
 
@@ -163,7 +192,7 @@ export const LeadForm = ({
         <div className="mb-3 p-2 bg-red-50 border border-red-200 text-red-800 text-xs">
           {errorMessage}{" "}
           <a
-            href={`https://wa.me/${businessConfig.whatsapp}?text=Hi%2C%20I%20tried%20submitting%20an%20enquiry%20for%20Jim%20Corbett.`}
+            href={`https://wa.me/${businessConfig.whatsapp}?text=Hi%2C%20I%20tried%20submitting%20a%20safari%20enquiry%20for%20Jim%20Corbett.`}
             className="underline font-medium text-red-900 ml-1"
           >
             WhatsApp us directly.
@@ -171,8 +200,8 @@ export const LeadForm = ({
         </div>
       )}
 
-      {/* Unified Single-Step Form */}
-      <form onSubmit={handleSubmit} className={`relative z-10 ${compact ? "space-y-2.5" : "space-y-4"}`}>
+      {/* Unified Single-Step Safari Form */}
+      <form onSubmit={handleSubmit} className={`relative z-10 ${compact ? "space-y-2" : "space-y-4"}`}>
         {/* Honeypot field (hidden from real users) */}
         <div className="hidden" aria-hidden="true">
           <input
@@ -185,11 +214,11 @@ export const LeadForm = ({
           />
         </div>
 
-        {/* Row 1: Travel Month & Primary Interest */}
+        {/* Row 1: Planned Month & Safari Type */}
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2" : "gap-4"}`}>
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
-              Planned Month *
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+              Safari Month *
             </label>
             <select
               value={travelMonth}
@@ -198,15 +227,16 @@ export const LeadForm = ({
             >
               <option value="This Month">This Month (Immediate / Urgent)</option>
               <option value="Next Month">Next Month</option>
-              <option value="November 2026">November 2026 (Dhikala opens Nov 15)</option>
               <option value="December 2026">December 2026 (Winter Birds)</option>
               <option value="January 2027">January 2027 (Winter Chill)</option>
               <option value="February 2027">February 2027 (Spring Transition)</option>
-              <option value="March 2027">March 2027 (Holi Weekend)</option>
-              <option value="April 2027">April 2027 (Spring Wildlife)</option>
-              <option value="May 2027">May 2027 (High Tiger Sightings)</option>
+              <option value="March 2027">March 2027 (Spring Wildlife)</option>
+              <option value="April 2027">April 2027 (Warm Tracking)</option>
+              <option value="May 2027">May 2027 (Peak Tiger Sightings)</option>
               <option value="June 2027">June 2027 (Pre-Monsoon)</option>
               <option value="Monsoon (Jul-Sep)">Monsoon Jul–Sep (Jhirna/Dhela)</option>
+              <option value="October 2027">October 2027 (Post-Monsoon Open)</option>
+              <option value="November 2027">November 2027 (Dhikala Opens Nov 15)</option>
             </select>
             {errors.travelMonth && (
               <p className="text-[11px] text-red-600 mt-0.5">{errors.travelMonth}</p>
@@ -214,20 +244,20 @@ export const LeadForm = ({
           </div>
 
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
-              Primary Interest *
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+              Safari Type *
             </label>
             <select
               value={interest}
               onChange={(e) => setInterest(e.target.value)}
               className={`w-full bg-white border border-sal-forest/20 ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2.5 text-sm"} text-sal-forest focus:outline-none focus:border-sal-forest`}
             >
-              <option value="Safari + Stay Package">Safari + Resort Stay</option>
-              <option value="Dhikala FRH Night Stay">Dhikala Forest Rest House</option>
-              <option value="Safari Only">Safari Permits Only (Jeep/Canter)</option>
-              <option value="Family Holiday">Family Holiday with Sightseeing</option>
-              <option value="Photography Expedition">Photography Expedition</option>
-              <option value="Corporate Offsite">Corporate Offsite</option>
+              {hasCustomInterest && <option value={interest}>{interest}</option>}
+              {SAFARI_TYPES.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
             </select>
             {errors.interest && (
               <p className="text-[11px] text-red-600 mt-0.5">{errors.interest}</p>
@@ -235,10 +265,47 @@ export const LeadForm = ({
           </div>
         </div>
 
-        {/* Row 2: Adults & Children Count */}
+        {/* Row 2: Preferred Zone & Safari Shift */}
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2" : "gap-4"}`}>
+          <div>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+              Preferred Zone
+            </label>
+            <select
+              value={preferredZone}
+              onChange={(e) => setPreferredZone(e.target.value)}
+              className={`w-full bg-white border border-sal-forest/20 ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2.5 text-sm"} text-sal-forest focus:outline-none focus:border-sal-forest`}
+            >
+              {hasCustomZone && <option value={preferredZone}>{preferredZone}</option>}
+              {SAFARI_ZONES_OPTIONS.map((z) => (
+                <option key={z.value} value={z.value}>
+                  {z.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+              Safari Shift
+            </label>
+            <select
+              value={safariShift}
+              onChange={(e) => setSafariShift(e.target.value)}
+              className={`w-full bg-white border border-sal-forest/20 ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2.5 text-sm"} text-sal-forest focus:outline-none focus:border-sal-forest`}
+            >
+              <option value="Flexible (Morning / Afternoon)">Flexible (Best Available Shift)</option>
+              <option value="Morning Shift (6:00 AM)">Morning Shift (6:00 AM – 10:00 AM)</option>
+              <option value="Afternoon Shift (2:00 PM)">Afternoon Shift (1:30 PM – 6:00 PM)</option>
+              <option value="Both Morning & Afternoon">Multiple Shifts (Morning + Afternoon)</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Row 3: Adults & Children Count */}
         <div className={`grid grid-cols-2 ${compact ? "gap-2" : "gap-4"}`}>
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
               Adults (Age 12+) *
             </label>
             <select
@@ -253,12 +320,12 @@ export const LeadForm = ({
               <option value="5">5 Adults</option>
               <option value="6">6 Adults (Full Gypsy Max)</option>
               <option value="8">7–10 Adults (2 Gypsies)</option>
-              <option value="15">10+ Adults (Group)</option>
+              <option value="15">10+ Adults (Group / Canter)</option>
             </select>
           </div>
 
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
               Children (Under 12)
             </label>
             <select
@@ -275,13 +342,13 @@ export const LeadForm = ({
         </div>
 
         <p className={`${compact ? "text-[10px] leading-tight" : "text-[11px]"} text-sal-forest/70 font-mono`}>
-          * 1 Gypsy accommodates max 6 adults + 2 children under 12. Dhikala Canter holds 16 passengers.
+          * 1 Gypsy accommodates max 6 adults + 2 children under 12. Dhikala Canter holds 16 seats.
         </p>
 
-        {/* Row 3: Name & Mobile */}
-        <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2 pt-1" : "gap-4 pt-1"} border-t border-sal-forest/10`}>
+        {/* Row 4: Name & Mobile */}
+        <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2 pt-1.5" : "gap-4 pt-2"} border-t border-sal-forest/10`}>
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
               Your Full Name *
             </label>
             <input
@@ -297,7 +364,7 @@ export const LeadForm = ({
           </div>
 
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
               Mobile (+91 WhatsApp) *
             </label>
             <input
@@ -313,17 +380,17 @@ export const LeadForm = ({
           </div>
         </div>
 
-        {/* Row 4: Departure City & Optional Email */}
+        {/* Row 5: City / Pickup Location & Optional Email */}
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? "gap-2" : "gap-4"}`}>
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
-              City of Departure *
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+              City / Pickup Area *
             </label>
             <input
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              placeholder="e.g. Delhi, Noida"
+              placeholder="e.g. Delhi / Dhikuli Hotel"
               className={`w-full bg-white border border-sal-forest/20 ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2.5 text-sm"} text-sal-forest focus:outline-none focus:border-sal-forest`}
             />
             {errors.city && (
@@ -332,7 +399,7 @@ export const LeadForm = ({
           </div>
 
           <div>
-            <label className={`block ${compact ? "text-[11px] mb-1" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
+            <label className={`block ${compact ? "text-[11px] mb-0.5" : "text-xs mb-1.5"} uppercase tracking-wider font-medium text-sal-forest/80`}>
               Email Address (Optional)
             </label>
             <input
@@ -358,7 +425,7 @@ export const LeadForm = ({
               className="mt-0.5 h-3.5 w-3.5 rounded border-sal-forest/30 text-sal-forest focus:ring-sal-forest shrink-0"
             />
             <span className={`${compact ? "text-[10px] leading-tight" : "text-xs leading-snug"} text-sal-forest/80`}>
-              I agree to be contacted via WhatsApp/phone for this Corbett enquiry (DPDP Act 2023 compliant).
+              I agree to be contacted via WhatsApp/phone for this Corbett safari permit enquiry (DPDP Act 2023 compliant).
             </span>
           </label>
           {errors.consent && (
@@ -374,10 +441,10 @@ export const LeadForm = ({
             className={`w-full ${compact ? "py-2.5 px-4 text-xs font-semibold" : "py-3.5 px-6 text-xs sm:text-sm font-medium"} bg-tiger-ochre text-white uppercase tracking-wider hover:bg-[#b5671f] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50`}
           >
             {isSubmitting ? (
-              <span>Checking Availability...</span>
+              <span>Checking Permit Availability...</span>
             ) : (
               <>
-                <span>Request Customised Itinerary</span>
+                <span>Check Safari Permit Availability</span>
                 <IconCheck size={compact ? 14 : 16} />
               </>
             )}
@@ -392,4 +459,3 @@ export const LeadForm = ({
     </div>
   );
 };
-

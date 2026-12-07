@@ -74,8 +74,8 @@ export default function AboutPage() {
               We do not guarantee tiger sightings; no honest naturalist ever does. What we do
               guarantee is authentic permit processing directly via the official CTR portal
               (corbettgov.org), certified Forest Department guides who understand predator
-              territories, registered 4x4 Gypsies in prime mechanical condition, and handpicked
-              lodges along the Kosi river.
+              territories, registered 4x4 Gypsies in prime mechanical condition, and dependable
+              doorstep safari pickup across Ramnagar and Dhikuli.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export default function AboutPage() {
 
           {/* Lead Form */}
           <div className="max-w-3xl mx-auto">
-            <LeadForm initialInterest="Custom Expedition" sourceSlug="about-page" />
+            <LeadForm initialInterest="Day Jeep Safari" sourceSlug="about-page" />
           </div>
         </section>
       </main>

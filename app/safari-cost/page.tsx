@@ -158,7 +158,7 @@ export default function SafariCostPage() {
 
           {/* Form */}
           <div className="max-w-3xl mx-auto">
-            <LeadForm initialInterest="Safari Cost Inquiry" sourceSlug="safari-cost-page" />
+            <LeadForm initialInterest="Day Jeep Safari" sourceSlug="safari-cost-page" />
           </div>
         </section>
       </main>
